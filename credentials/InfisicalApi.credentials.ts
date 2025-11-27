@@ -39,5 +39,14 @@ export class InfisicalApi implements ICredentialType {
 			description:
 				'Your Infisical instance URL. Defaults to https://app.infisical.com for the cloud version. For self-hosted instances, use your instance URL (e.g., https://infisical.yourdomain.com).',
 		},
+		{
+			displayName: 'Default Environment',
+			name: 'defaultEnvironment',
+			type: 'string',
+			default: '',
+			placeholder: 'dev',
+			description:
+				'The default environment slug to use in node configurations. This will be used as the default value for the Environment field in nodes. Leave empty to require manual selection.',
+		},
 	];
 }

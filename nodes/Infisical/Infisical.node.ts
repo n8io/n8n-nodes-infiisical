@@ -173,6 +173,9 @@ export class Infisical implements INodeType {
 			throw new NodeOperationError(this.getNode(), 'Project ID is required. Please configure it in your Infisical API credentials.');
 		}
 
+		// Get default environment from credentials, fallback to 'dev'
+		const defaultEnvironment = (credentials.defaultEnvironment as string) || 'dev';
+
 		// Initialize SDK
 		const client = new InfisicalSDK({
 			siteUrl: siteUrl.trim(),
@@ -189,7 +192,7 @@ export class Infisical implements INodeType {
 
 				if (resource === RESOURCE_SECRET) {
 					if (operation === OPERATION_GET) {
-						const environment = this.getNodeParameter('environment', i) as string;
+						const environment = (this.getNodeParameter('environment', i) as string) || defaultEnvironment;
 						const secretName = this.getNodeParameter('secretName', i) as string;
 						const secretPath = (this.getNodeParameter('secretPath', i) as string) || DEFAULT_SECRET_PATH;
 
@@ -233,7 +236,7 @@ export class Infisical implements INodeType {
 							pairedItem: { item: i },
 						});
 					} else if (operation === OPERATION_GET_ALL) {
-						const environment = this.getNodeParameter('environment', i) as string;
+						const environment = (this.getNodeParameter('environment', i) as string) || defaultEnvironment;
 						const secretPath = (this.getNodeParameter('secretPath', i) as string) || DEFAULT_SECRET_PATH;
 						const returnAll = this.getNodeParameter('returnAll', i, false) as boolean;
 						const recursive = (this.getNodeParameter('recursive', i, false) as boolean) || false;
