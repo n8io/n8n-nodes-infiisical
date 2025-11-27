@@ -165,16 +165,66 @@ All matching secrets will be returned in the output data.
 
 For more information on getting started with n8n, see the [Try it out](https://docs.n8n.io/try-it-out/) documentation.
 
+## Publishing
+
+### Prerequisites
+
+- npm account with access to publish `@n8io/n8n-nodes-infisical`
+- npm authentication configured (use `npm login` or set up an npm token)
+- All changes committed to git
+- Clean working directory (no uncommitted changes)
+
+### Publishing Steps
+
+1. **Ensure the package is built:**
+   ```bash
+   npm run build
+   ```
+
+2. **Run linting to ensure code quality:**
+   ```bash
+   npm run lint
+   ```
+
+3. **Publish using the release script:**
+   ```bash
+   npm run release
+   ```
+   
+   This will:
+   - Run the `prepublishOnly` hook which builds the package
+   - Use `release-it` to handle version bumping, git tagging, and npm publishing
+   - Follow semantic versioning (patch, minor, or major version bump)
+
+4. **Alternative: Manual publish**
+   
+   If you need to publish manually:
+   ```bash
+   # Build the package
+   npm run build
+   
+   # Publish to npm
+   npm publish
+   ```
+   
+   **Note:** The `prepublishOnly` script will automatically run before publishing, which ensures the package is built correctly.
+
+### Version Bumping
+
+The `release` script uses `release-it` which will prompt you to:
+- Select the version bump type (patch, minor, or major)
+- Create a git tag
+- Push changes to the repository
+- Publish to npm
+
+You can also specify the version bump directly:
+```bash
+npm run release -- --patch   # 1.0.0 -> 1.0.1
+npm run release -- --minor   # 1.0.0 -> 1.1.0
+npm run release -- --major   # 1.0.0 -> 2.0.0
+```
+
 ## Resources
 
 * [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
 * [Infisical Documentation](https://infisical.com/docs)
-
-## Version history
-
-### 0.1.0
-
-- Initial release
-- Support for Secret resource (Get, Get Many)
-- Service token authentication
-- Environment and workspace filtering

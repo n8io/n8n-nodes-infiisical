@@ -1,6 +1,6 @@
 {
   "name": "@n8io/n8n-nodes-infisical",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "n8n community node for interacting with the Infisical API",
   "license": "MIT",
   "homepage": "https://github.com/n8io/n8n-nodes-infisical",
@@ -50,5 +50,8 @@
   },
   "peerDependencies": {
     "n8n-workflow": "*"
+  },
+  "overrides": {
+    "form-data": ">=4.0.4"
   }
 }
