@@ -1,0 +1,54 @@
+{
+  "name": "@n8io/n8n-nodes-infisical",
+  "version": "0.1.0",
+  "description": "n8n community node for interacting with the Infisical API",
+  "license": "MIT",
+  "homepage": "https://github.com/n8io/n8n-nodes-infisical",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "author": {
+    "name": "Nate Clark",
+    "email": "n8io@users.noreply.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/n8io/n8n-nodes-infisical.git"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/InfisicalApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Infisical/Infisical.node.js"
+    ]
+  },
+  "dependencies": {
+    "@infisical/sdk": "^4"
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "*",
+    "@types/node": "^24.10.1",
+    "eslint": "^9",
+    "prettier": "^3",
+    "release-it": "^19",
+    "typescript": "5"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  }
+}
