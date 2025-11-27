@@ -5,6 +5,8 @@ export class InfisicalApi implements ICredentialType {
 
 	displayName = 'Infisical API';
 
+	icon = { light: 'file:infisical.svg', dark: 'file:infisical.dark.svg' } as const;
+
 	// Link to your community node's README
 	documentationUrl = 'https://github.com/n8io/n8n-nodes-infisical?tab=readme-ov-file#credentials';
 
